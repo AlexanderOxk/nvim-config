@@ -21,6 +21,6 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function()
         local buf = vim.api.nvim_get_current_buf()
         local lines = vim.api.nvim_buf_line_count(buf)
-        vim.api.nvim_win_set_height(0, math.min(lines + 2, 30))
+        vim.api.nvim_win_set_height(0, math.max(15, math.min(lines + 2, 30)))
     end
 })
