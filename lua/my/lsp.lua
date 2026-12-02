@@ -48,9 +48,32 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.diagnostic.config({
-    virtual_lines = true,
+    virtual_lines = { current_line = true },
     signs = true,
     update_in_insert = false,
+})
+
+-- :VirtualLines all|line|none
+local virtual_lines_mode = {
+    all  = true,
+    line = { current_line = true },
+    none = false,
+}
+vim.api.nvim_create_user_command("VirtualLines", function(opts)
+    local mode = virtual_lines_mode[opts.args]
+    if mode == nil then
+        vim.notify("VirtualLines: expected all|line|none, got '" .. opts.arg .. "'", vim.log.levels.ERROR)
+        return
+    end
+    vim.diagnostic.config({ virtual_lines = mode })
+end, {
+    nargs = 1,
+    desc = "Set diagnostic virtual lines: all, line, or none",
+    complete = function(arg_lead)
+        return vim.tbl_filter(function(m)
+            return vim.startswith(m, arg_lead)
+        end, { "all", "line", "none" })
+    end
 })
 
 vim.lsp.config('*', {
