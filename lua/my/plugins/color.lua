@@ -12,7 +12,6 @@ return {
                 dark = "mocha",
             },
             transparent_background = false, -- disables setting the background color.
-            show_end_of_buffer = false,     -- shows the '~' characters after the end of buffers
             term_colors = false,            -- sets terminal colors (e.g. `g:terminal_color_0`)
             dim_inactive = {
                 enabled = true,             -- dims the background color of inactive window
@@ -54,7 +53,26 @@ return {
                 },
             },
             custom_highlights = {},
-            default_integrations = false,
+            auto_integrations = false,
+            lsp_styles = {
+                virtual_text = {
+                    errors = { "italic" },
+                    hints = { "italic" },
+                    warnings = { "italic" },
+                    information = { "italic" },
+                    ok = { "italic" },
+                },
+                underlines = {
+                    errors = { "underline" },
+                    hints = { "underline" },
+                    warnings = { "underline" },
+                    information = { "underline" },
+                    ok = { "underline" },
+                },
+                inlay_hints = {
+                    background = true,
+                },
+            },
             integrations = {
                 cmp = true,
                 gitsigns = true,
@@ -69,26 +87,6 @@ return {
                     enabled = true,
                     scope_color = "lavender",
                     colored_indent_levels = false,
-                },
-                native_lsp = {
-                    enabled = true,
-                    virtual_text = {
-                        errors = { "italic" },
-                        hints = { "italic" },
-                        warnings = { "italic" },
-                        information = { "italic" },
-                        ok = { "italic" },
-                    },
-                    underlines = {
-                        errors = { "underline" },
-                        hints = { "underline" },
-                        warnings = { "underline" },
-                        information = { "underline" },
-                        ok = { "underline" },
-                    },
-                    inlay_hints = {
-                        background = true,
-                    },
                 },
             },
         })
