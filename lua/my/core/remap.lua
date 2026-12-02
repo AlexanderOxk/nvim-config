@@ -44,6 +44,10 @@ keymap("n", "<leader><space>s", toggle_spell_check, { desc = "Toggle spelling" }
 -- Better paste
 keymap("v", "p", '"_dP', opts)
 
+-- Y yanks to the + register
+keymap({ "n", "x" }, "Y", '"+y', { desc = "Yank to clipboard" })
+keymap("n", "YY", '"+yy', { desc = "Yank line to clipboard" })
+
 -- Stay in indent mode
 keymap("v", "<", "<gv", opts)
 keymap("v", ">", ">gv", opts)
@@ -57,7 +61,7 @@ keymap("n", "N", "Nzz", opts)
 keymap("n", "<leader>s", ":%s/\\<<C-r><C-w>\\>/", opts)
 
 -- Toggle diagnostic messages
-keymap("n", "gk", function ()
+keymap("n", "gk", function()
     local new_config = not vim.diagnostic.config().virtual_lines
     vim.diagnostic.config({ virtual_lines = new_config })
 end, { desc = "Toggle diagnostic messages" })
