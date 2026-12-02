@@ -32,6 +32,7 @@ return {
 
             vim.keymap.set('n', 'gs', gs.preview_hunk, { buffer = bufnr, desc = 'Preview git hunk' })
             vim.keymap.set('n', '<leader>gr', gs.reset_hunk, { buffer = bufnr, desc = 'Reset git hunk' })
+            vim.keymap.set('n', '<leader>gs', gs.stage_hunk, { buffer = bufnr, desc = 'Stage git hunk' })
             vim.keymap.set('n', ']]', move_next_hunk, { buffer = bufnr, desc = 'Next git hunk' })
             vim.keymap.set('n', '[[', move_prev_hunk, { buffer = bufnr, desc = 'Previous git hunk' })
             vim.keymap.set('n', 'gb', gs.blame_line, { buffer = bufnr, desc = 'Show git blame for line' })
