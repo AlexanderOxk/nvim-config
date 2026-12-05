@@ -28,10 +28,10 @@ return {
             },
         },
         { "neovim/nvim-lspconfig", },
-        { 'j-hui/fidget.nvim',     opts = {} },
+        { 'j-hui/fidget.nvim',     opts = { notification = { override_vim_notify = true } } },
         {
             "folke/lazydev.nvim",
-            ft = "lua",     -- only load on lua files
+            ft = "lua", -- only load on lua files
             opts = {
                 library = {
                     -- Load luvit types when the `vim.uv` word is found

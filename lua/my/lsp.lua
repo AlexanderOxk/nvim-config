@@ -47,6 +47,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
+vim.keymap.set('n', '<leader>ih', function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = 'LSP: Toggle [I]nlay [H]ints' })
+
 vim.diagnostic.config({
     virtual_lines = { current_line = true },
     signs = true,

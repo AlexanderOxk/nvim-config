@@ -30,3 +30,11 @@ vim.o.syntax = "on"
 vim.o.updatetime = 300
 vim.o.list = true
 vim.opt.spelllang = { "en", "sv" }
+
+vim.filetype.add({
+    extension = {},
+    filename = {
+        [".bashrc"] = "bash",
+        [".bashrc.user"] = "bash",
+    },
+})

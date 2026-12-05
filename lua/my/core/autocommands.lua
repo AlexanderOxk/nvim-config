@@ -7,15 +7,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
-vim.api.nvim_create_autocmd("BufEnter", {
-    desc = 'Recognize bashrc files as bash filetype',
-    group = vim.api.nvim_create_augroup('my-bash-file-detection', { clear = true }),
-    pattern = { ".bashrc.user", ".bashrc" },
-    callback = function()
-        vim.cmd('set filetype=bash')
-    end
-})
-
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "fugitive",
     callback = function()
