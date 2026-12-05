@@ -32,10 +32,30 @@ return {
 
             vim.keymap.set('n', 'gs', gs.preview_hunk, { buffer = bufnr, desc = 'Preview git hunk' })
             vim.keymap.set('n', '<leader>gr', gs.reset_hunk, { buffer = bufnr, desc = 'Reset git hunk' })
-            vim.keymap.set('n', '<leader>gs', gs.stage_hunk, { buffer = bufnr, desc = 'Stage git hunk' })
+            vim.keymap.set('n', 'ga', gs.stage_hunk, { buffer = bufnr, desc = '(Un)stage git hunk' })
             vim.keymap.set('n', ']]', move_next_hunk, { buffer = bufnr, desc = 'Next git hunk' })
             vim.keymap.set('n', '[[', move_prev_hunk, { buffer = bufnr, desc = 'Previous git hunk' })
             vim.keymap.set('n', 'gb', gs.blame_line, { buffer = bufnr, desc = 'Show git blame for line' })
+
+            vim.keymap.set('v', '<leader>gr', function() gs.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end,
+                { buffer = bufnr, desc = 'Reset selected lines' })
+            vim.keymap.set('v', 'ga', function() gs.stage_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end,
+                { buffer = bufnr, desc = '(Un)stage selected lines' })
         end,
-    }
+    },
+    config = function(_, opts)
+        require('gitsigns').setup(opts)
+
+        -- :Gdiff [args] maps to :Gitsigns diff [args]
+        vim.api.nvim_create_user_command('GDiff', function(cmd)
+            vim.cmd('Gitsigns diff ' .. cmd.args)
+        end, {
+            nargs = '*',
+            desc = 'Open Gitsigns diff panel',
+            complete = function(_, cmdline)
+                local args = cmdline:gsub('^%s*GDiff%s*', '')
+                return vim.fn.getcompletion('Gitsigns diff ' .. args, 'cmdline')
+            end
+        })
+    end,
 }
