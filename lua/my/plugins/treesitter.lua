@@ -1,55 +1,56 @@
+local parsers = {
+    "bash",
+    "c",
+    "cmake",
+    "comment",
+    "cpp",
+    "css",
+    "diff",
+    "gdscript",
+    "godot_resource",
+    "gdshader",
+    "html",
+    "java",
+    "javascript",
+    "json",
+    "lua",
+    "make",
+    "markdown",
+    "markdown_inline",
+    "matlab",
+    "php",
+    "python",
+    "query",
+    "rust",
+    "systemverilog",
+    "vim",
+    "vimdoc",
+    "xml",
+    "yaml",
+}
+
+local max_filesize = 1000 * 1024 -- 1 MB
+
 return {
     "nvim-treesitter/nvim-treesitter",
-    branch = 'master',
+    branch = 'main',
     lazy = false,
     build = ":TSUpdate",
 
     config = function()
-        ---@diagnostic disable-next-line: missing-fields
-        require 'nvim-treesitter.configs'.setup {
-            ensure_installed = {
-                "bash",
-                "c",
-                "cmake",
-                "comment",
-                "cpp",
-                "css",
-                "diff",
-                "gdscript",
-                "godot_resource",
-                "gdshader",
-                "html",
-                "java",
-                "javascript",
-                "json",
-                "lua",
-                "make",
-                "markdown",
-                "matlab",
-                "php",
-                "python",
-                "query",
-                "rust",
-                "verilog",
-                "vim",
-                "vimdoc",
-                "xml",
-                "yaml",
-            },
-            auto_install = false,
-            highlight = {
-                enable = true,
+        require("nvim-treesitter").install(parsers)
 
-                disable = function(_, buf)
-                    local max_filesize = 100 * 1024 -- 100 kB
-                    local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(buf))
-                    if ok and stats and stats.size > max_filesize then
-                        return true
-                    end
-                end,
+        vim.api.nvim_create_autocmd("FileType", {
+            desc = "Start treesitter highlighting",
+            group = vim.api.nvim_create_augroup("my-treesitter-start", { clear = true }),
+            callback = function(ev)
+                local stats = vim.uv.fs_stat(vim.api.nvim_buf_get_name(ev.buf))
+                if stats and stats.size > max_filesize then
+                    return
+                end
 
-                additional_vim_regex_highlighting = false,
-            },
-        }
+                pcall(vim.treesitter.start, ev.buf)
+            end,
+        })
     end
 }
