@@ -4,7 +4,6 @@ return {
         dependencies = {
             'hrsh7th/cmp-nvim-lsp', -- LSP completion
             'hrsh7th/cmp-buffer',   -- Buffer completion
-            'hrsh7th/cmp-nvim-lua', -- neovim lua completion
 
             -- Snippets
             'L3MON4D3/LuaSnip',
@@ -26,13 +25,16 @@ return {
                     mapping = cmp.mapping.preset.insert {
                         ['<C-n>'] = cmp.mapping.select_next_item(),
                         ['<C-p>'] = cmp.mapping.select_prev_item(),
-                        ['<C-j>'] = cmp.mapping.scroll_docs(-4),
-                        ['<C-k>'] = cmp.mapping.scroll_docs(4),
-                        -- ['<C-Space>'] = cmp.mapping.complete {},
-                        ['<C-Space>'] = cmp.mapping.confirm {
-                            behavior = cmp.ConfirmBehavior.Replace,
-                            select = true,
-                        },
+                        ['<C-b>'] = cmp.mapping.scroll_docs(-4),
+                        ['<C-f>'] = cmp.mapping.scroll_docs(4),
+                        -- ['<C-Space>'] Confirm or open completion
+                        ['<C-Space>'] = cmp.mapping(function()
+                            if cmp.visible() then
+                                cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = true })
+                            else
+                                cmp.complete()
+                            end
+                        end, { 'i', 's' }),
                         ['<Tab>'] = cmp.mapping(function(fallback)
                             if cmp.visible() then
                                 cmp.select_next_item()

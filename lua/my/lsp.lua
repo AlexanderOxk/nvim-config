@@ -31,8 +31,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map('n', 'gt', require('telescope.builtin').lsp_type_definitions, 'Type [D]efinition')
         map('n', 'gds', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
 
-        -- See `:help K` for why this keymap
-        map('n', 'K', vim.lsp.buf.hover, 'Hover Documentation')
         map('n', '<C-k>', vim.lsp.buf.signature_help, 'Signature Documentation')
 
         -- Lesser used LSP functionality
@@ -93,7 +91,7 @@ vim.lsp.enable({
     "html",
     "phpactor",
     "basedpyright",
-    "ruff", -- Python formatter
+    "ruff",
     "rust_analyzer",
     "lua_ls",
     "cmake",

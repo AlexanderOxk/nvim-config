@@ -8,6 +8,8 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
+    desc = 'Size the fugitive status window to its content',
+    group = vim.api.nvim_create_augroup('my-fugitive-height', { clear = true }),
     pattern = "fugitive",
     callback = function()
         local buf = vim.api.nvim_get_current_buf()

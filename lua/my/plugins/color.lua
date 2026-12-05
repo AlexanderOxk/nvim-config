@@ -52,7 +52,12 @@ return {
                     crust = "#333333",
                 },
             },
-            custom_highlights = {},
+            custom_highlights = function(colors)
+                return {
+                    -- General
+                    ["@variable"] = { fg = colors.rosewater },
+                }
+            end,
             auto_integrations = false,
             lsp_styles = {
                 virtual_text = {
@@ -94,11 +99,5 @@ return {
 
         -- setup must be called before loading
         vim.cmd.colorscheme("catppuccin")
-
-        -- Syntax overrides
-        local colors = require("catppuccin.palettes").get_palette("mocha")
-
-        -- General
-        vim.api.nvim_set_hl(0, "@variable", { fg = colors.rosewater })
     end
 }
