@@ -75,6 +75,7 @@ return {
             },
             integrations = {
                 cmp = true,
+                fidget = true,
                 gitsigns = true,
                 treesitter = true,
                 diffview = true,
