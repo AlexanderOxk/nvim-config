@@ -9,6 +9,7 @@ return {
             "html",
             "phpactor",
             "basedpyright",
+            "ruff",
             "lua_ls",
             "cmake",
         },

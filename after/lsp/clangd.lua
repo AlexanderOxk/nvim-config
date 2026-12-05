@@ -3,6 +3,7 @@ return {
         "clangd",
         "--header-insertion=iwyu",
         "--clang-tidy",
-        "--enable-config"
+        "--enable-config",
+        "--log=error",
     }
 }

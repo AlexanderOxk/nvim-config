@@ -43,7 +43,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.lsp.buf.format()
         end, { desc = 'Format current buffer with LSP' })
         map('n', '<leader>f', ':Format<cr>', 'Format document')
-        map('v', '<leader>f', ':Format<cr>', 'Format document')
+        map('v', '<leader>f', vim.lsp.buf.format, 'Format selection')
     end,
 })
 
@@ -62,7 +62,7 @@ local virtual_lines_mode = {
 vim.api.nvim_create_user_command("VirtualLines", function(opts)
     local mode = virtual_lines_mode[opts.args]
     if mode == nil then
-        vim.notify("VirtualLines: expected all|line|none, got '" .. opts.arg .. "'", vim.log.levels.ERROR)
+        vim.notify("VirtualLines: expected all|line|none, got '" .. opts.args .. "'", vim.log.levels.ERROR)
         return
     end
     vim.diagnostic.config({ virtual_lines = mode })
