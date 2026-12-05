@@ -24,6 +24,7 @@ vim.o.termguicolors = true
 vim.o.undofile = true
 vim.o.updatetime = 300
 vim.o.list = true
+vim.o.winborder = "rounded"
 vim.opt.spelllang = { "en", "sv" }
 
 vim.filetype.add({
