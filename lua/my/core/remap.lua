@@ -24,6 +24,7 @@ keymap("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- Undo tree
 keymap("n", "<leader>u", "<CMD>UndotreeToggle<CR>", { desc = "Open undo tree" })
+keymap("n", "<leader>U", "<CMD>UndotreeFocus<CR>", { desc = "Focus undo tree" })
 
 -- Resize with arrows
 keymap("n", "<C-Up>", ":resize -5<CR>", opts)
