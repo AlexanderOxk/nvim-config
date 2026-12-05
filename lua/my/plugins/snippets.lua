@@ -26,5 +26,6 @@ return {
                 ls.change_choice(-1)
             end
         end, opts)
-    end
+    end,
+    build = 'make install_jsregexp',
 }
