@@ -3,6 +3,7 @@ vim.o.colorcolumn = "120"
 vim.o.cursorline = true
 vim.o.expandtab = true
 vim.o.ignorecase = true
+vim.o.inccommand = "split"
 vim.o.smartcase = true
 vim.o.mouse = "a"
 vim.o.backup = false
@@ -32,5 +33,6 @@ vim.filetype.add({
     filename = {
         [".bashrc"] = "bash",
         [".bashrc.user"] = "bash",
+        ["CMakeLists.txt"] = "cmake",
     },
 })

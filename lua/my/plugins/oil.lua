@@ -1,3 +1,5 @@
+local is_godot_project = vim.uv.fs_stat(vim.fn.getcwd() .. '/project.godot') ~= nil
+
 return {
     'stevearc/oil.nvim',
     lazy = false,
@@ -12,18 +14,10 @@ return {
         view_options = {
             is_always_hidden = function(name, _)
                 -- for godot projects ignore *.uid files
-                if vim.uv.fs_stat(vim.fn.getcwd() .. '/project.godot') then
-                    -- ignore *.uid files introduced in godot 4.4
-                    if vim.endswith(name, '.uid') then
-                        return true
-                    end
-                    -- ignore server.pipe file
-                    if name == 'server.pipe' then
-                        return true
-                    end
-                else
+                if not is_godot_project then
                     return false
                 end
+                return vim.endswith(name, '.uid') or name == 'server.pipe'
             end,
         },
     },

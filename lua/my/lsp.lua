@@ -1,7 +1,8 @@
--- Append .venv/bin to path if there is a python .venv in the project
-local git_root = vim.fs.root(0, ".git")
-local stop_dir = git_root and vim.fs.dirname(git_root) or nil
-local venv = vim.fs.find(".venv", { upward = true, type = "directory", stop = stop_dir })[1]
+-- Append .venv/bin to PATH if there is a python .venv at or above cwd.
+local cwd = assert(vim.uv.cwd())
+local git_root = vim.fs.root(cwd, ".git")
+local stop_dir = git_root and vim.fs.dirname(git_root) or cwd
+local venv = vim.fs.find(".venv", { path = cwd, upward = true, type = "directory", stop = stop_dir })[1]
 if venv then
     vim.env.VIRTUAL_ENV = venv
     vim.env.PATH = venv .. "/bin:" .. vim.env.PATH

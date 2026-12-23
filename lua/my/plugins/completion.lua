@@ -6,7 +6,6 @@ return {
             'hrsh7th/cmp-buffer',   -- Buffer completion
 
             -- Snippets
-            'L3MON4D3/LuaSnip',
             'saadparwaiz1/cmp_luasnip',
         },
         config = function()
