@@ -9,7 +9,7 @@ vim.o.mouse = "a"
 vim.o.backup = false
 vim.o.swapfile = false
 vim.o.wrap = false
-vim.o.nu = true
+vim.o.number = true
 vim.o.pumheight = 10
 vim.o.relativenumber = true
 vim.o.scrolloff = 12
@@ -17,7 +17,6 @@ vim.o.sidescrolloff = 12
 vim.o.showmode = false
 vim.o.showtabline = 0
 vim.o.signcolumn = "yes"
-vim.o.smartindent = true
 vim.o.shiftwidth = 4
 vim.o.softtabstop = 4
 vim.o.splitright = true
@@ -26,7 +25,7 @@ vim.o.undofile = true
 vim.o.updatetime = 300
 vim.o.list = true
 vim.o.winborder = "rounded"
-vim.opt.spelllang = { "en", "sv" }
+vim.o.spelllang = "en,sv"
 
 vim.filetype.add({
     extension = {},
